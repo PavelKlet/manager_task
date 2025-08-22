@@ -1,0 +1,15 @@
+*.pyc
+*.pyo
+
+.idea/
+.DS_Store
+/.Python
+
+../app/.env
+dumps/
+*.log
+media/*
+!media/default
+.vscode/settings.json
+.env
+*data
