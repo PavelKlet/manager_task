@@ -7,10 +7,9 @@ import pytest
 class TestTasks:
 
     async def test_create_task(self, client):
-        response = await client.post("/tasks/create", json={
-            "title": "Test Task",
-            "description": "Testing..."
-        })
+        response = await client.post(
+            "/tasks/create", json={"title": "Test Task", "description": "Testing..."}
+        )
         assert response.status_code == 200
         data = response.json()
         assert data["title"] == "Test Task"
@@ -30,7 +29,9 @@ class TestTasks:
         response = await client.post("/tasks/create", json={"title": "UpdateMe"})
         task_id = response.json()["id"]
 
-        response = await client.put(f"/tasks/update/{task_id}", json={"title": "Updated"})
+        response = await client.put(
+            f"/tasks/update/{task_id}", json={"title": "Updated"}
+        )
         assert response.status_code == 200
         data = response.json()
         assert data["title"] == "Updated"
@@ -62,7 +63,9 @@ class TestTasks:
 
     async def test_update_nonexistent_task(self, client):
         fake_id = str(uuid4())
-        response = await client.put(f"/tasks/update/{fake_id}", json={"title": "Nothing"})
+        response = await client.put(
+            f"/tasks/update/{fake_id}", json={"title": "Nothing"}
+        )
         assert response.status_code == 404
 
     async def test_delete_nonexistent_task(self, client):

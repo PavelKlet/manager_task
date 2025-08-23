@@ -2,8 +2,10 @@ from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict
 from app.core.enums import TaskStatus
 
+
 class TaskBase(BaseModel):
     model_config = ConfigDict(from_attributes=True)
+
 
 class TaskCreate(TaskBase):
     title: str = Field(..., min_length=1, max_length=100)

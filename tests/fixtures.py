@@ -26,7 +26,6 @@ async def setup_db():
 @pytest_asyncio.fixture
 async def client(setup_db):
     async with AsyncClient(
-        transport=ASGITransport(app=app),
-        base_url="http://testserver"
+        transport=ASGITransport(app=app), base_url="http://testserver"
     ) as ac:
         yield ac
